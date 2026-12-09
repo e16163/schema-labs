@@ -10,17 +10,13 @@ const Mark = () => <img className="sl-about-mark" src={asset('schema-labs-logo.p
 export default function AboutPage() {
   return (
     <div className="sl">
-      <header className="sl-nav">
+      <header className="sl-nav sl-nav-sticky">
         <a className="sl-brand" href="#"><img src={asset('schema-labs-logo.png')} alt="" />schema labs</a>
-        <div className="sl-nav-actions">
-          <a href="#/about">About</a>
-          <a href="#/admin">Sign in</a>
-          <a className="sl-button small" href={ACH_DEMO}>See the ACH demo</a>
-        </div>
       </header>
 
       <main className="sl-about">
         <article className="sl-about-text">
+          <a className="sl-about-back" href="#">← Back</a>
 
           <h1>Software should not take two years</h1>
           <p>

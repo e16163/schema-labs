@@ -219,6 +219,7 @@
 }
 @media (max-width: 480px) {
   .sl-start { flex-direction: column; align-items: stretch; }
+  .sl-start input { flex: none; } /* flex: 1 in a column shrank it to one line of text */
   .sl-start .sl-button { justify-content: center; }
   .sl-hero h1 { font-size: 34px; }
   .sl-nav-actions > a:not(.sl-button) { display: none; }
@@ -279,5 +280,8 @@ table.customers td.empty { padding: 40px 12px; text-align: center; color: var(--
 .sl-about-text h1, .sl-about-text h2 { margin: 0 0 40px; font-size: 20px; line-height: 1.5; font-weight: 400; letter-spacing: -0.03em; }
 .sl-about-text p { margin: 0 0 20px; }
 .sl-about-text p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sl-nav-sticky { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(8px); }
+.sl-about-text a.sl-about-back { display: inline-block; margin-bottom: 48px; font-size: 14px; color: var(--sl-ink-60); text-decoration: none; }
+.sl-about-text a.sl-about-back:hover { color: inherit; }
 .sl-about-mark { display: block; width: 16px; height: 16px; margin: 44px 0 46px; opacity: 0.8; mix-blend-mode: multiply; }
 
