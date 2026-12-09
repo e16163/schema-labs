@@ -16,31 +16,30 @@ export default function AboutPage() {
 
           <h1>Software should not take two years</h1>
           <p>
-            Today, a bank can open an account in five minutes. The software behind that account took two years. A credit union
-            asks for a payments system and gets a statement of work, a steering committee, and a launch date that keeps moving.
-            By the time the system ships, the rules it was built for have changed.
+            Today, a bank can open an account in about five minutes, yet the software behind that account probably took two
+            years to build. A credit union asks for a payments system and gets back a statement of work and a launch date that
+            keeps slipping. By the time the system finally goes live, half the rules it was written for have changed.
           </p>
           <p>
-            The code is rarely what makes enterprise software late. The process around the code is slow. Requirements pass
-            through five people before an engineer reads them, and each one changes them a little. Every decision waits for a
-            meeting.
+            Why does it take so long? Usually it isn't the code. Requirements pass through five people before an engineer ever
+            reads them, and every decision waits on a meeting.
           </p>
           <Mark />
           <p>
-            AI has changed what a small team can build. It can write a parser for a Nacha payment file in an afternoon and the
-            screen for it by evening. But AI cannot decide what a bank needs, and it cannot be held accountable when a payment
-            lands in the wrong account. Someone still has to own that judgment.
+            AI has changed what a small team can do. It can write a parser for a Nacha payment file in an afternoon and the
+            screen that goes with it by evening. What it can't do is decide what a bank actually needs, and when a payment lands
+            in the wrong account, nobody can hold a model accountable. Someone still has to own that judgment.
           </p>
           <p>
-            Schema Labs is built around that line. We build your first enterprise application in two weeks. We start from the
-            data model, because every screen, rule, and report comes from the tables underneath it. AI does the slow, repetitive
-            work. People decide what to build, what the rules mean, and whether the result is right.
+            Schema Labs is built around that line. AI does the slow, repetitive work, and people make the decisions. We start
+            from the data model, since every screen and rule comes out of the tables underneath, and within two weeks of getting
+            your requirements we put a working demo on GitHub. You can click through it yourself, and it costs you nothing.
           </p>
           <p>
-            Then we hand it over. The code lives in your GitHub, not ours. You can read it, run it, and change it without
-            asking us.
+            If the demo does what you need, we build the full application in weeks or months, at a low cost, and the code stays
+            in your GitHub.
           </p>
-          <p>Your first application is free. We would rather show you than tell you.</p>
+          <p>Simply put, we would rather show you than tell you.</p>
 
           <Mark />
 
