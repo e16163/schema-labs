@@ -11,10 +11,11 @@ The data is in one table, `schemaLabsCustomers` in the `schema_labs` database (`
 
 Stack: Spring Boot 4, Java 21, MySQL and Flyway, the same as ACH-Payments. The pages are plain HTML and JavaScript in `src/main/resources/static`.
 
-The look is the ACH Payments Demo's Ramp-style design (ACH-Payments `DESIGN.md`), with the same colour tokens, Inter and JetBrains Mono. Assets are in `static/assets`:
+The pages are light and follow ramp.com's layout. Text is Host Grotesk; the admin queue shows user names in JetBrains Mono. Assets are in `static/assets`:
 
-- `logo.svg` and `favicon.svg` are the Schema Labs mark.
-- `ach-demo.jpg` is a screenshot of the ACH Payments Demo (ACH Receiving Processing, made-up data), shown on the intake page.
+- `logo.svg` is the Schema Labs mark, and `favicon.svg` is the mark on a dark square.
+- `ach-demo-light.jpg` is a screenshot of the ACH Payments Demo (ACH Receiving Processing, made-up data), shown on the intake page.
+- `render.svg` is the drawing next to it, a placeholder until a generated image replaces it.
 
 Credentials come from environment variables. The local ones are in `~/dev/schema-labs-credentials.txt`, not in this repo:
 
