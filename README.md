@@ -5,6 +5,7 @@ The customer intake site (UC-01) and the Schema Labs Admin page (UC-02) from Ba'
 Live demo: https://e16163.github.io/schema-labs/ (runs in the browser on made-up data; demo admin sign-in `admin` / `admin123`). Its "See the ACH demo" button opens the product, the [ACH Payments Demo](https://e16163.github.io/ACH-Payments/).
 
 - The front page (`#`) is the intake page. A visitor sends their name, company web site, a summary of requirements and contact info, and gets a user name back, for example `janedoe-4821`.
+- `#/about` is About Schema Labs: the manifesto and a short introduction, laid out after machina.how/manifesto (`frontend/src/AboutPage.tsx`). The front page's footer links to it.
 - `#/admin` is the Schema Labs Admin page, behind a sign-in. It lists every submission, newest first. Open a row to set App Category, Detailed Requirements, Notes and Status.
 
 The data is in one table, `schemaLabsCustomers` in the `schema_labs` database (`src/main/resources/db/migration/V1__schema_labs_customers.sql`). Its columns are exactly those in Ba's spec.

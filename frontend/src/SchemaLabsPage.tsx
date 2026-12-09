@@ -124,7 +124,7 @@ export default function SchemaLabsPage() {
 
       <footer className="sl-foot">
         <span>© 2026 Schema Labs</span>
-        <a href={`${ACH_DEMO}#/about`}>About the ACH Payments Demo</a>
+        <a href="#/about">About Schema Labs</a>
       </footer>
     </div>
   )
