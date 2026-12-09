@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schema Labs · Enterprise applications in weeks</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <span class="brand">Schema Labs</span>
+  </header>
+
+  <main class="page">
+    <h1>Getting Your Enterprise Applications Developed and Deployed Within Weeks?</h1>
+
+    <section class="card offer">
+      <h2>Your first application in 2 weeks, free</h2>
+      <p>
+        Tell us what you need. If it fits, we build it and deliver it to you on GitHub in two weeks at no cost.
+        For an example, see the <a href="https://e16163.github.io/ACH-Payments/" target="_blank" rel="noreferrer">ACH Payments Demo</a>,
+        a banking application built in two weeks.
+      </p>
+      <a class="button" href="https://e16163.github.io/ACH-Payments/" target="_blank" rel="noreferrer">Open the ACH Payments Demo</a>
+    </section>
+
+    <section class="card" id="intake">
+      <h2>Tell us about your application</h2>
+      <form id="intake-form" novalidate>
+        <label>Your name
+          <input name="name" maxlength="150" autocomplete="name" required>
+          <span class="error" data-for="name"></span>
+        </label>
+        <label>Your company web site
+          <input name="company_website" maxlength="255" placeholder="example.com" autocomplete="url" required>
+          <span class="error" data-for="company_website"></span>
+        </label>
+        <label>Summary of Requirements for the Enterprise Application
+          <textarea name="requirements" rows="6" maxlength="10000" required></textarea>
+          <span class="error" data-for="requirements"></span>
+        </label>
+        <label>Contact info (email and/or cell)
+          <input name="contactInfo" maxlength="255" autocomplete="email" required>
+          <span class="error" data-for="contactInfo"></span>
+        </label>
+        <p class="error" id="form-error" role="alert"></p>
+        <button class="button primary" type="submit">Submit</button>
+      </form>
+      <div id="confirmation" class="confirmation" role="status" hidden></div>
+    </section>
+  </main>
+
+  <script src="intake.js"></script>
+</body>
+</html>
