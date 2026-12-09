@@ -66,7 +66,7 @@ export default function SchemaLabsPage() {
 
       <main>
         <section className="sl-hero">
-          <h1>Getting Your Enterprise Applications Developed and Deployed Within Weeks?</h1>
+          <h1>Get Your Enterprise Applications Developed and Deployed Within Weeks.</h1>
           <p className="sl-sub">We build your first enterprise application in 2 weeks, free, and hand it over on GitHub.</p>
           <form className="sl-start" onSubmit={(e) => { e.preventDefault(); toForm() }}>
             <input type="email" aria-label="Your work email" placeholder="What's your work email?" autoComplete="email"
