@@ -16,7 +16,7 @@ export default function AboutPage() {
 
       <main className="sl-about">
         <article className="sl-about-text">
-          <a className="sl-about-back" href="#">← Back</a>
+          <a className="sl-back" href="#">← Back</a>
 
           <h1>Software should not take two years</h1>
           <p>

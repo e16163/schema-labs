@@ -56,6 +56,7 @@ function SignIn({ onSignedIn }: { onSignedIn: (user: string) => void }) {
 
   return (
     <form className="sl-signin" onSubmit={submit}>
+      <a className="sl-back" href="#">← Back</a>
       <h1>Schema Labs Admin</h1>
       <div className="sl-fields">
         <label className="sl-field">
