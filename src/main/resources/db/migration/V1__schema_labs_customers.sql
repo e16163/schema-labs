@@ -1,4 +1,4 @@
--- Ba's doanianCustomers table, renamed for Schema Labs. Columns are exactly as in the spec.
+-- Ba's customer table for Schema Labs. Columns are exactly as in the spec.
 CREATE TABLE IF NOT EXISTS schemaLabsCustomers (
     customer_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     userName VARCHAR(100) NOT NULL UNIQUE,

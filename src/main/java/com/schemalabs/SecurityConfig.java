@@ -19,7 +19,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/admin.html", "/admin.js", "/api/admin/**").authenticated()
                         .anyRequest().permitAll())
-                .formLogin(form -> form.defaultSuccessUrl("/admin.html", true))
+                .formLogin(form -> form.loginPage("/login.html").loginProcessingUrl("/login")
+                        .defaultSuccessUrl("/admin.html", true).failureUrl("/login.html?error"))
+                .logout(logout -> logout.logoutSuccessUrl("/login.html?logout"))
                 // A visitor has no session to protect, so the public intake post needs no CSRF token
                 .csrf(csrf -> csrf.spa().ignoringRequestMatchers("/api/intake"))
                 .build();

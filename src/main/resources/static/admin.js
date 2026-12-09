@@ -7,6 +7,7 @@ let selected = null
 
 const csrf = () => (document.cookie.match(/(?:^|; )XSRF-TOKEN=([^;]*)/) || [])[1] || ''
 const when = (t) => (t ? new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : '')
+const short = (t) => (t ? new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '')
 const cell = (text, className) => {
   const td = document.createElement('td')
   td.textContent = text ?? ''
@@ -32,12 +33,13 @@ async function load() {
     badge.textContent = c.status
     status.append(badge)
     tr.append(cell(c.customer_id), cell(c.userName, 'mono'), cell(c.name), cell(c.company_website), cell(c.requirements, 'clip'),
-      cell(c.contactInfo), status, cell(when(c.createddatetimestamp)), cell(when(c.updated_date_timestamp)))
+      cell(c.contactInfo), status, cell(short(c.createddatetimestamp)), cell(short(c.updated_date_timestamp)))
     tr.addEventListener('click', () => open(c.customer_id))
     tr.addEventListener('keydown', (e) => { if (e.key === 'Enter') open(c.customer_id) })
     return tr
   }))
   document.getElementById('empty').hidden = customers.length > 0
+  document.getElementById('count').textContent = customers.length ? String(customers.length) : ''
 }
 
 function open(id) {
@@ -58,8 +60,7 @@ function open(id) {
   for (const el of ['save-error', 'saved']) document.getElementById(el).textContent = ''
   form.querySelectorAll('.error[data-for]').forEach((e) => (e.textContent = ''))
   for (const row of queue.children) row.classList.toggle('selected', row.firstChild.textContent === String(id))
-  editor.hidden = false
-  editor.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  if (!editor.open) editor.showModal()
 }
 
 form.addEventListener('submit', async (event) => {
@@ -93,8 +94,10 @@ form.addEventListener('submit', async (event) => {
   }
 })
 
-document.getElementById('close').addEventListener('click', () => {
-  editor.hidden = true
+const closeEditor = () => editor.close()
+document.getElementById('close').addEventListener('click', closeEditor)
+document.getElementById('cancel').addEventListener('click', closeEditor)
+editor.addEventListener('close', () => {
   selected = null
   for (const row of queue.children) row.classList.remove('selected')
 })
@@ -102,7 +105,7 @@ document.getElementById('close').addEventListener('click', () => {
 // Spring's SPA CSRF setting takes the cookie's token in a header, so sign-out posts with fetch rather than a form
 document.getElementById('signout').addEventListener('click', async () => {
   await fetch('logout', { method: 'POST', headers: { 'X-XSRF-TOKEN': decodeURIComponent(csrf()) } })
-  location.href = 'login?logout'
+  location.href = 'login.html?logout'
 })
 
 load()

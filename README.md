@@ -1,15 +1,20 @@
 # Schema Labs
 
-The customer intake site (UC-01) and the Schema Labs Admin page (UC-02) from Ba's design use cases, with "Doanian.ai" renamed to Schema Labs.
+The customer intake site (UC-01) and the Schema Labs Admin page (UC-02) from Ba's design use cases.
 
 - `/` is the intake page. A visitor sends their name, company web site, a summary of requirements and contact info, and gets a user name back, for example `janedoe-4821`.
 - `/admin.html` is the admin page, behind a sign-in. It lists every submission, newest first. Click a row to set App Category, Detailed Requirements, Notes and Status.
 
-The data is in one table, `schemaLabsCustomers` in the `schema_labs` database (`src/main/resources/db/migration/V1__schema_labs_customers.sql`). Its columns are exactly those of Ba's `doanianCustomers`.
+The data is in one table, `schemaLabsCustomers` in the `schema_labs` database (`src/main/resources/db/migration/V1__schema_labs_customers.sql`). Its columns are exactly those in Ba's spec.
 
 ## Run it locally
 
 Stack: Spring Boot 4, Java 21, MySQL and Flyway, the same as ACH-Payments. The pages are plain HTML and JavaScript in `src/main/resources/static`.
+
+The look is the ACH Payments Demo's Ramp-style design (ACH-Payments `DESIGN.md`), with the same colour tokens, Inter and JetBrains Mono. Assets are in `static/assets`:
+
+- `logo.svg` and `favicon.svg` are the Schema Labs mark.
+- `ach-demo.jpg` is a screenshot of the ACH Payments Demo (ACH Receiving Processing, made-up data), shown on the intake page.
 
 Credentials come from environment variables. The local ones are in `~/dev/schema-labs-credentials.txt`, not in this repo:
 
