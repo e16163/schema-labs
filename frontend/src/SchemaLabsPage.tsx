@@ -59,6 +59,7 @@ export default function SchemaLabsPage() {
       <header className="sl-nav">
         <a className="sl-brand" href="#"><img src={asset('schema-labs-logo.png')} alt="" />schema labs</a>
         <div className="sl-nav-actions">
+          <a href="#/about">About</a>
           <a href="#/admin">Sign in</a>
           <a className="sl-button small" href={ACH_DEMO}>See the ACH demo</a>
         </div>

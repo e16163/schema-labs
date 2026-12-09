@@ -271,26 +271,13 @@ table.customers td.empty { padding: 40px 12px; text-align: center; color: var(--
   .modal dl.details div { grid-template-columns: 1fr; gap: 2px; }
 }
 
-/* About Schema Labs, after machina.how/manifesto: a gray page, one white frame with a thin border, a narrow text column
-   centered on the left, small marks between sections, and the illustration in a tall panel on the right with the name
-   at its foot. */
-.sl-about { min-height: 100vh; padding: 24px; background: #f4f4f4; color: #141413; }
-.sl-about a { color: inherit; }
-.sl-about-frame { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 30%); min-height: calc(100vh - 48px); background: #fff; border: 1px solid #d9d9d6; }
-.sl-about-text { position: relative; width: 100%; max-width: 616px; margin: 0 auto; padding: 120px 48px 96px; font-size: 16px; line-height: 1.5; letter-spacing: -0.01em; }
-.sl-about-back { position: absolute; top: 24px; left: 24px; font-size: 18px; text-decoration: none; }
-.sl-about-back:hover { color: rgb(20 20 19 / 0.6); }
+/* About Schema Labs: one plain text column under the site nav, no frame. */
+.sl main.sl-about { padding: 72px 24px 96px; }
+.sl main.sl-about::before { display: none; }
+.sl-about-text { max-width: 616px; margin: 0 auto; font-size: 16px; line-height: 1.5; letter-spacing: -0.01em; }
+.sl-about-text a { color: inherit; }
 .sl-about-text h1, .sl-about-text h2 { margin: 0 0 40px; font-size: 20px; line-height: 1.5; font-weight: 400; letter-spacing: -0.03em; }
 .sl-about-text p { margin: 0 0 20px; }
 .sl-about-text p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .sl-about-mark { display: block; width: 16px; height: 16px; margin: 44px 0 46px; opacity: 0.8; mix-blend-mode: multiply; }
-.sl-about-side { position: sticky; top: 24px; display: flex; flex-direction: column; justify-content: flex-end; height: calc(100vh - 50px); border-left: 1px solid #d9d9d6; background: #18221a center 74% / cover no-repeat; }
-.sl-about-facts { background: #fff; border-top: 1px solid #d9d9d6; font-size: 13px; }
-.sl-about-facts .sl-about-name { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-weight: 600; }
-.sl-about-name img { width: 16px; height: 16px; mix-blend-mode: multiply; }
-@media (max-width: 960px) {
-  .sl-about { padding: 12px; }
-  .sl-about-frame { grid-template-columns: 1fr; }
-  .sl-about-text { padding: 72px 20px 48px; }
-  .sl-about-side { position: static; height: 420px; border-left: 0; border-top: 1px solid #d9d9d6; }
-}
+

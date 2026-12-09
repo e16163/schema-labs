@@ -6,13 +6,21 @@ const ACH_DEMO = 'https://e16163.github.io/ACH-Payments/'
 /** A small logo mark between sections, as Machina's manifesto puts a glyph between its parts */
 const Mark = () => <img className="sl-about-mark" src={asset('schema-labs-logo.png')} alt="" />
 
-/** About Schema Labs: the manifesto, then the introduction. Laid out after machina.how/manifesto. */
+/** About Schema Labs: the manifesto, then the introduction, under the same nav as the front page. */
 export default function AboutPage() {
   return (
-    <div className="sl-about">
-      <div className="sl-about-frame">
+    <div className="sl">
+      <header className="sl-nav">
+        <a className="sl-brand" href="#"><img src={asset('schema-labs-logo.png')} alt="" />schema labs</a>
+        <div className="sl-nav-actions">
+          <a href="#/about">About</a>
+          <a href="#/admin">Sign in</a>
+          <a className="sl-button small" href={ACH_DEMO}>See the ACH demo</a>
+        </div>
+      </header>
+
+      <main className="sl-about">
         <article className="sl-about-text">
-          <a className="sl-about-back" href="#" aria-label="Back to the front page">←</a>
 
           <h1>Software should not take two years</h1>
           <p>
@@ -72,13 +80,7 @@ export default function AboutPage() {
           </p>
           <p>Two weeks to a working demo. <a href="#">Tell us what to build.</a></p>
         </article>
-
-        <aside className="sl-about-side" style={{ backgroundImage: `url(${asset('schema-labs-render.webp')})` }}>
-          <div className="sl-about-facts">
-            <div className="sl-about-name"><img src={asset('schema-labs-logo.png')} alt="" />Schema Labs</div>
-          </div>
-        </aside>
-      </div>
+      </main>
     </div>
   )
 }
