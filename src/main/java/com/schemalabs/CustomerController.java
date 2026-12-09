@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-/** UC-01 (intake and userName) and UC-02 (admin queue and update) on schemaLabsCustomers. */
+/** UC-01 (intake and userName, open to everyone) and UC-02 (the admin queue and update) on schemaLabsCustomers. */
 @RestController
 public class CustomerController {
 
@@ -49,7 +49,7 @@ public class CustomerController {
             errors.put("contactInfo", "Enter an email address or a cell number with area code.");
         }
         if (!errors.isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of("errors", errors));
+            return ResponseEntity.badRequest().body(Map.of("error", errors.values().iterator().next(), "errors", errors));
         }
         String base = handle(name);
         for (int attempt = 0; attempt < 20; attempt++) {
@@ -85,13 +85,13 @@ public class CustomerController {
             errors.put("status", "Choose a status.");
         }
         if (!errors.isEmpty()) {
-            return ResponseEntity.badRequest().body(Map.of("errors", errors));
+            return ResponseEntity.badRequest().body(Map.of("error", errors.values().iterator().next(), "errors", errors));
         }
         int rows = jdbc.update("UPDATE schemaLabsCustomers SET app_category = ?, detailed_requirements = ?, notes = ?, status = ?, "
                 + "updated_date_timestamp = CURRENT_TIMESTAMP WHERE customer_id = ?",
                 category, blankToNull(body.get("detailed_requirements")), blankToNull(body.get("notes")), status, id);
         if (rows == 0) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("errors", Map.of("customer_id", "No such customer.")));
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", "No such customer."));
         }
         return ResponseEntity.ok(jdbc.queryForMap("SELECT customer_id, userName, name, company_website, requirements, contactInfo, "
                 + "app_category, detailed_requirements, notes, status, createddatetimestamp, updated_date_timestamp "

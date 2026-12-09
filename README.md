@@ -2,20 +2,22 @@
 
 The customer intake site (UC-01) and the Schema Labs Admin page (UC-02) from Ba's design use cases.
 
-- `/` is the intake page. A visitor sends their name, company web site, a summary of requirements and contact info, and gets a user name back, for example `janedoe-4821`.
-- `/admin.html` is the admin page, behind a sign-in. It lists every submission, newest first. Click a row to set App Category, Detailed Requirements, Notes and Status.
+Live demo: https://e16163.github.io/schema-labs/ (runs in the browser on made-up data; demo admin sign-in `admin` / `admin123`). Its "See the ACH demo" button opens the product, the [ACH Payments Demo](https://e16163.github.io/ACH-Payments/).
+
+- The front page (`#`) is the intake page. A visitor sends their name, company web site, a summary of requirements and contact info, and gets a user name back, for example `janedoe-4821`.
+- `#/admin` is the Schema Labs Admin page, behind a sign-in. It lists every submission, newest first. Open a row to set App Category, Detailed Requirements, Notes and Status.
 
 The data is in one table, `schemaLabsCustomers` in the `schema_labs` database (`src/main/resources/db/migration/V1__schema_labs_customers.sql`). Its columns are exactly those in Ba's spec.
 
 ## Run it locally
 
-Stack: Spring Boot 4, Java 21, MySQL and Flyway, the same as ACH-Payments. The pages are plain HTML and JavaScript in `src/main/resources/static`.
+Stack: Spring Boot 4, Java 21, MySQL and Flyway, the same as ACH-Payments. The pages are React (Vite) in `frontend/`; Maven builds them into the jar.
 
-The pages are light and follow ramp.com's layout. Text is Inter; the admin queue shows user names in JetBrains Mono. Assets are in `static/assets`:
+- `frontend/src/SchemaLabsPage.tsx` is the front page. Its hero shows the ACH Receiving screen drawn in HTML (`HeroDemo.tsx`) over the illustration `public/schema-labs-render.webp`.
+- `frontend/src/AdminPage.tsx` is the sign-in and `CustomerQueuePage.tsx` the queue.
+- `frontend/src/demo/server.ts` answers the same API in the browser for the GitHub Pages build (`npm run build:demo`, published by `.github/workflows/pages.yml`).
 
-- `logo.svg` is the Schema Labs mark, and `favicon.svg` is the mark on a dark square.
-- `ach-demo-light.jpg` is a screenshot of the ACH Payments Demo (ACH Receiving Processing, made-up data), shown on the intake page.
-- `render.svg` is the drawing next to it, a placeholder until a generated image replaces it.
+API: `POST /api/intake` is open. `POST /api/login` (form post), `POST /api/logout`, `GET /api/me`, `GET /api/admin/customers` and `PUT /api/admin/customers/{id}` are for the admin. Writes other than the intake send the `XSRF-TOKEN` cookie back in an `X-XSRF-TOKEN` header.
 
 Credentials come from environment variables. The local ones are in `~/dev/schema-labs-credentials.txt`, not in this repo:
 
@@ -29,7 +31,7 @@ Credentials come from environment variables. The local ones are in `~/dev/schema
 cd ~/Documents/GitHub/Schema-Labs && set -a && source ~/dev/mysql-credentials.txt && source ~/dev/schema-labs-credentials.txt && set +a && mvn spring-boot:run
 ```
 
-Then open http://localhost:8090. Flyway creates the table on the first start.
+Then open http://localhost:8090. Flyway creates the table on the first start. For page work, `cd frontend && npm run dev` serves the UI on :5173 and forwards `/api` to the server.
 
 ## Rules the code follows
 
