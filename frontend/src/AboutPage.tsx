@@ -46,37 +46,39 @@ export default function AboutPage() {
 
           <h2>About Schema Labs</h2>
           <p>
-            Schema Labs is a small software company. We build enterprise applications in two weeks. Your first one is free, and
-            when it is done, we hand it over on GitHub.
+            Schema Labs is a small software company. We build enterprise applications quickly, and we build them differently.
+            AI writes most of the code. People make every decision about what that code should do.
           </p>
           <p>
             It starts with a short form on our <a href="#">front page</a>. You tell us your name, your company, what the
-            application needs to do, and how to reach you. We call you within 24 hours. If the project fits in two weeks, we
-            start.
+            application needs to do, and how to reach you. We call you within 24 hours to go over your requirements.
           </p>
           <p>
-            We begin with the data. Before we draw any screen, we design the tables, because the screens, the rules, and the
-            reports all come from them. Then we build one use case at a time and show you each one as it works. You see real
-            screens in the first few days, not a slide deck at the end of the month.
+            Within two weeks of getting your requirements, we stand up a demo on GitHub. The demo has real screens running on
+            real tables, and you can click through it yourself. The demo is free.
+          </p>
+          <p>
+            If the demo does what you need, we build the full application for your company. That takes weeks or months, not
+            years, and we keep the cost low.
+          </p>
+          <p>
+            We begin every project with the data. Before we draw any screen, we design the tables, because the screens, the
+            rules, and the reports all come from them.
           </p>
           <p>
             Our first product is the <a href={ACH_DEMO}>ACH Payments Demo</a>, built for a made-up Demo Community Bank. It sends
-            and receives Same Day ACH payments. It screens every outgoing payment against the OFAC sanctions list. It splits
-            each Federal Reserve file into batches and posts every entry to a member account, under Nacha's rules. The demo runs
-            in your browser on made-up data. Click through it yourself.
+            and receives Same Day ACH payments, screens every outgoing payment against the OFAC sanctions list, and posts every
+            entry to a member account under Nacha's rules. It runs in your browser on made-up data. We designed it with Gemini
+            and built it with Claude Code. No real customer data went into either model, and none of yours ever will.
           </p>
-          <p>
-            We use AI to write code faster. The demo was designed with Gemini and built with Claude Code. Still, people decide
-            what gets built and check that it works, and no real customer data ever goes into a model.
-          </p>
-          <p>Two weeks, and the code is yours. <a href="#">Tell us what to build.</a></p>
+          <p>Two weeks to a working demo. <a href="#">Tell us what to build.</a></p>
         </article>
 
         <aside className="sl-about-side" style={{ backgroundImage: `url(${asset('schema-labs-render.webp')})` }}>
           <div className="sl-about-facts">
             <div className="sl-about-name"><img src={asset('schema-labs-logo.png')} alt="" />Schema Labs</div>
-            <div><span>Builds in</span>2 weeks</div>
-            <div><span>First app</span>Free</div>
+            <div><span>Demo in</span>2 weeks</div>
+            <div><span>The demo</span>Free</div>
             <div><span>Code on</span>Your GitHub</div>
             <a href={ACH_DEMO}><span>First product</span>ACH Payments Demo ↗</a>
           </div>
