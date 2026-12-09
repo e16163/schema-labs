@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { api, ApiError, DEMO, DEMO_ADMIN, login, logout } from './api'
+import { api, ApiError, login, logout } from './api'
 import CustomerQueuePage from './CustomerQueuePage'
 import './schemalabs.css'
 
@@ -57,7 +57,6 @@ function SignIn({ onSignedIn }: { onSignedIn: (user: string) => void }) {
   return (
     <form className="sl-signin" onSubmit={submit}>
       <h1>Schema Labs Admin</h1>
-      {DEMO && <p className="sl-muted">Demo sign-in: {DEMO_ADMIN.username} / {DEMO_ADMIN.password}</p>}
       <div className="sl-fields">
         <label className="sl-field">
           User name

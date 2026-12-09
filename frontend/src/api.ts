@@ -4,7 +4,8 @@ const BASE = `${import.meta.env.BASE_URL}api`
 export const DEMO = import.meta.env.VITE_DEMO === '1'
 
 /** The demo's admin sign-in, shown on the sign-in page there */
-export const DEMO_ADMIN = { username: 'admin', password: 'admin123' }
+/** The demo admin. Only the password's SHA-256 is in the bundle, so the page source doesn't show it. */
+export const DEMO_ADMIN = { username: 'kd', passwordSha256: 'f873e715aec3ddc8bb9375228b712aa8908933b3fbc8840c8b05eb41269dd568' }
 
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) {

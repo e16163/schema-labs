@@ -28,7 +28,9 @@ export async function demoApi<T>(path: string, init: RequestInit): Promise<T> {
 }
 
 export async function demoLogin(username: string, password: string): Promise<void> {
-  if (username !== DEMO_ADMIN.username || password !== DEMO_ADMIN.password) fail(401, 'Wrong user name or password.')
+  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(password))
+  const hex = [...new Uint8Array(digest)].map(b => b.toString(16).padStart(2, '0')).join('')
+  if (username !== DEMO_ADMIN.username || hex !== DEMO_ADMIN.passwordSha256) fail(401, 'Wrong user name or password.')
   save({ ...load(), signedIn: true })
 }
 
