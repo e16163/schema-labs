@@ -16,7 +16,7 @@
   --error-bg: #fdf0ef;
   --ok: #1f7a44;
   --ok-bg: #eef8f1;
-  --font: 'Host Grotesk', Helvetica, Arial, sans-serif;
+  --font: Inter, Helvetica, Arial, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
 }
 

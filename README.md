@@ -11,7 +11,7 @@ The data is in one table, `schemaLabsCustomers` in the `schema_labs` database (`
 
 Stack: Spring Boot 4, Java 21, MySQL and Flyway, the same as ACH-Payments. The pages are plain HTML and JavaScript in `src/main/resources/static`.
 
-The pages are light and follow ramp.com's layout. Text is Host Grotesk; the admin queue shows user names in JetBrains Mono. Assets are in `static/assets`:
+The pages are light and follow ramp.com's layout. Text is Inter; the admin queue shows user names in JetBrains Mono. Assets are in `static/assets`:
 
 - `logo.svg` is the Schema Labs mark, and `favicon.svg` is the mark on a dark square.
 - `ach-demo-light.jpg` is a screenshot of the ACH Payments Demo (ACH Receiving Processing, made-up data), shown on the intake page.
