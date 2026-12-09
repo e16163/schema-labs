@@ -76,10 +76,6 @@ export default function AboutPage() {
         <aside className="sl-about-side" style={{ backgroundImage: `url(${asset('schema-labs-render.webp')})` }}>
           <div className="sl-about-facts">
             <div className="sl-about-name"><img src={asset('schema-labs-logo.png')} alt="" />Schema Labs</div>
-            <div><span>Demo in</span>2 weeks</div>
-            <div><span>The demo</span>Free</div>
-            <div><span>Code on</span>Your GitHub</div>
-            <a href={ACH_DEMO}><span>First product</span>ACH Payments Demo ↗</a>
           </div>
         </aside>
       </div>

@@ -272,7 +272,7 @@ table.customers td.empty { padding: 40px 12px; text-align: center; color: var(--
 }
 
 /* About Schema Labs, after machina.how/manifesto: a gray page, one white frame with a thin border, a narrow text column
-   centered on the left, small marks between sections, and the illustration in a tall panel on the right with the facts
+   centered on the left, small marks between sections, and the illustration in a tall panel on the right with the name
    at its foot. */
 .sl-about { min-height: 100vh; padding: 24px; background: #f4f4f4; color: #141413; }
 .sl-about a { color: inherit; }
@@ -285,13 +285,9 @@ table.customers td.empty { padding: 40px 12px; text-align: center; color: var(--
 .sl-about-text p a { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .sl-about-mark { display: block; width: 16px; height: 16px; margin: 44px 0 46px; opacity: 0.8; mix-blend-mode: multiply; }
 .sl-about-side { position: sticky; top: 24px; display: flex; flex-direction: column; justify-content: flex-end; height: calc(100vh - 50px); border-left: 1px solid #d9d9d6; background: #18221a center 74% / cover no-repeat; }
-.sl-about-facts { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border-top: 1px solid #d9d9d6; font-size: 13px; }
-.sl-about-facts > * { display: grid; gap: 2px; padding: 12px 14px; border-top: 1px solid #d9d9d6; text-decoration: none; }
-.sl-about-facts > :nth-child(odd):not(.sl-about-name) { border-left: 1px solid #d9d9d6; }
-.sl-about-facts span { font-size: 12px; color: rgb(20 20 19 / 0.6); }
-.sl-about-facts .sl-about-name { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; border-top: 0; font-weight: 600; }
+.sl-about-facts { background: #fff; border-top: 1px solid #d9d9d6; font-size: 13px; }
+.sl-about-facts .sl-about-name { display: flex; align-items: center; gap: 8px; padding: 12px 14px; font-weight: 600; }
 .sl-about-name img { width: 16px; height: 16px; mix-blend-mode: multiply; }
-.sl-about-facts a:hover { background: #f6f6f4; }
 @media (max-width: 960px) {
   .sl-about { padding: 12px; }
   .sl-about-frame { grid-template-columns: 1fr; }
