@@ -5,7 +5,7 @@ export const DEMO = import.meta.env.VITE_DEMO === '1'
 
 /** The demo's admin sign-in, shown on the sign-in page there */
 /** The demo admin. Only the password's SHA-256 is in the bundle, so the page source doesn't show it. */
-export const DEMO_ADMIN = { username: 'kd', passwordSha256: 'f873e715aec3ddc8bb9375228b712aa8908933b3fbc8840c8b05eb41269dd568' }
+export const DEMO_ADMIN = { username: 'admin', passwordSha256: '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9' }
 
 export class ApiError extends Error {
   constructor(readonly status: number, message: string) {
