@@ -18,7 +18,6 @@ export default function AboutPage() {
         <article className="sl-about-text">
           <a className="sl-back" href="#">← Back</a>
 
-          <img className="sl-about-image" src={asset('schema-labs-render.webp')} alt="" />
           <h1>Software should not take two years</h1>
           <p>
             Today, a bank can open an account in about five minutes, yet the software behind that account probably took two
@@ -76,6 +75,7 @@ export default function AboutPage() {
             and built it with Claude Code. No real customer data went into either model, and none of yours ever will.
           </p>
           <p>Two weeks to a working demo. <a href="#">Tell us what to build.</a></p>
+          <img className="sl-about-image" src={asset('schema-labs-render.webp')} alt="" />
         </article>
       </main>
     </div>

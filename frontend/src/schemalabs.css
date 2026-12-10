@@ -283,6 +283,6 @@ table.customers td.empty { padding: 40px 12px; text-align: center; color: var(--
 .sl-nav-sticky { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(8px); }
 .sl a.sl-back { display: inline-block; margin-bottom: 48px; font-size: 14px; color: var(--sl-ink-60); text-decoration: none; }
 .sl a.sl-back:hover { color: inherit; }
-.sl-about-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 70%; margin-bottom: 48px; border-radius: 12px; }
+.sl-about-image { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 70%; margin-top: 48px; border-radius: 12px; }
 .sl-about-mark { display: block; width: 16px; height: 16px; margin: 44px 0 46px; opacity: 0.8; mix-blend-mode: multiply; }
 
