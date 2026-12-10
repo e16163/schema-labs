@@ -18,6 +18,7 @@ export default function AboutPage() {
         <article className="sl-about-text">
           <a className="sl-back" href="#">← Back</a>
 
+          <img className="sl-about-image" src={asset('schema-labs-render.webp')} alt="" />
           <h1>Software should not take two years</h1>
           <p>
             Today, a bank can open an account in about five minutes, yet the software behind that account probably took two

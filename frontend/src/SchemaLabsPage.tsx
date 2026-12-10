@@ -17,6 +17,7 @@ export default function SchemaLabsPage() {
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [formError, setFormError] = useState<string | null>(null)
   const [userName, setUserName] = useState<string | null>(null)
+  const [emailedTo, setEmailedTo] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
 
   const set = (field: string, value: string) => {
@@ -32,8 +33,9 @@ export default function SchemaLabsPage() {
     if (Object.keys(found).length) return
     setBusy(true)
     try {
-      const res = await api<{ userName: string }>('/intake', { method: 'POST', body: JSON.stringify(form) })
+      const res = await api<{ userName: string; emailedTo?: string }>('/intake', { method: 'POST', body: JSON.stringify(form) })
       setUserName(res.userName)
+      setEmailedTo(res.emailedTo ?? null)
     } catch (err) {
       setFormError(err instanceof ApiError ? err.message : 'Something went wrong. Try again.')
     } finally {
@@ -90,6 +92,7 @@ export default function SchemaLabsPage() {
             {userName ? (
               <p className="sl-confirmation" role="status">
                 Your user name is {userName}. We will review the info that you entered. We will give you a call within 24 hours.
+                {emailedTo && ` We sent a copy to ${emailedTo}.`}
               </p>
             ) : (
               <form onSubmit={submit} noValidate>

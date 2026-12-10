@@ -26,12 +26,15 @@ public class CustomerController {
 
     private static final SecureRandom RANDOM = new SecureRandom();
     private final JdbcTemplate jdbc;
+    private final RequestMailer mailer;
 
-    public CustomerController(JdbcTemplate jdbc) {
+    public CustomerController(JdbcTemplate jdbc, RequestMailer mailer) {
         this.jdbc = jdbc;
+        this.mailer = mailer;
     }
 
-    /** UC-01 steps 4-5: validates, generates a unique userName, saves the record as Pending and returns the userName. */
+    /** UC-01 steps 4-5: validates, generates a unique userName, saves the record as Pending, emails a copy, and returns the
+     *  userName and the address the copy went to (if any). */
     @PostMapping("/api/intake")
     public ResponseEntity<Map<String, Object>> intake(@RequestBody Map<String, String> body) {
         String name = trim(body.get("name")), website = trim(body.get("company_website")),
@@ -57,7 +60,10 @@ public class CustomerController {
             try {
                 jdbc.update("INSERT INTO schemaLabsCustomers (userName, name, company_website, requirements, contactInfo, status) "
                         + "VALUES (?, ?, ?, ?, ?, 'Pending')", userName, name, website, requirements, contact);
-                return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("userName", userName));
+                Map<String, Object> result = new LinkedHashMap<>();
+                result.put("userName", userName);
+                mailer.send(userName, name, website, requirements, contact).ifPresent(to -> result.put("emailedTo", to));
+                return ResponseEntity.status(HttpStatus.CREATED).body(result);
             } catch (DuplicateKeyException collision) {
                 // UC-01 alternate flow: the userName is taken, so try a new suffix
             }
